@@ -30,4 +30,27 @@ missions.forEach(mission => {
 
     missionCardsContainer.appendChild(card);
 });
+const noteInput = document.getElementById("noteInput");
+const addNoteBtn = document.getElementById("addNoteBtn");
+const notesList = document.getElementById("notesList");
 
+addNoteBtn.addEventListener("click", () => {
+    const noteText = noteInput.value.trim();
+    if (noteText !== "") {
+        const noteItem = document.createElement("div");
+        noteItem.classList.add("note-item");
+        noteItem.textContent = noteText;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.classList.add("remove-btn");
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => {
+    notesList.removeChild(noteItem);
+});
+      
+
+        noteItem.appendChild(removeBtn);
+        notesList.appendChild(noteItem);
+        noteInput.value = "";
+    }
+});
