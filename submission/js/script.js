@@ -38,8 +38,12 @@ addNoteBtn.addEventListener("click", () => {
     const noteText = noteInput.value.trim();
     if (noteText !== "") {
         const noteItem = document.createElement("div");
+        saveNotes();
         noteItem.classList.add("note-item");
-        noteItem.textContent = noteText;
+       const noteTextEl = document.createElement("span");
+noteTextEl.textContent = noteText;
+
+noteItem.appendChild(noteTextEl);
 
         const removeBtn = document.createElement("button");
         removeBtn.classList.add("remove-btn");
@@ -52,6 +56,7 @@ addNoteBtn.addEventListener("click", () => {
         noteItem.appendChild(removeBtn);
         notesList.appendChild(noteItem);
         noteInput.value = "";
+        saveNotes();
     }
 });
 const supportForm = document.getElementById("supportForm");
@@ -79,3 +84,38 @@ supportForm.addEventListener("submit", function (event) {
         supportForm.reset();
     }
 });
+function saveNotes() {
+    const notes = [];
+
+    document.querySelectorAll(".note-item").forEach(note => {
+        notes.push(note.firstChild.textContent);
+    });
+
+    localStorage.setItem("visitorNotes", JSON.stringify(notes));
+}
+function loadNotes() {
+    const savedNotes = JSON.parse(localStorage.getItem("visitorNotes")) || [];
+
+    savedNotes.forEach(text => {
+        const noteItem = document.createElement("div");
+        noteItem.classList.add("note-item");
+
+        const noteText = document.createElement("span");
+        noteText.textContent = text;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.classList.add("remove-btn");
+        removeBtn.textContent = "Remove";
+
+        removeBtn.addEventListener("click", () => {
+            noteItem.remove();
+            saveNotes();
+        });
+
+        noteItem.appendChild(noteText);
+        noteItem.appendChild(removeBtn);
+        notesList.appendChild(noteItem);
+    });
+}
+
+loadNotes();
