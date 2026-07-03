@@ -119,3 +119,9 @@ function loadNotes() {
 }
 
 loadNotes();
+const bannerImg = document.getElementById("bannerImg");
+const bannerCaption = document.getElementById("bannerCaption");
+
+bannerImg.addEventListener("click", () => {
+    bannerCaption.classList.toggle("show");
+});

@@ -440,3 +440,16 @@ a {
   color: red !important;
   font-weight: 700;
 }
+.banner-caption {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: var(--plum);
+  color: white;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.banner-caption.show {
+  display: block;
+}
