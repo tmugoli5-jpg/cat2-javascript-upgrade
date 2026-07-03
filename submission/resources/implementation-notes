@@ -1,0 +1,4 @@
+In this project,i added JavaScript to make my website more interactive and dynamic.
+ I used a loop to display mission content from an array instead of hardcoding it in HTML.
+  I also added a Visitor Notes feature where users can add and remove notes, and I made sure the notes are saved using localStorage so they remain even after refreshing the page, In addition, I built a support form with validation using JavaScript to check if users fill in all required fields and give them feedback messages based on what they submit. 
+  Lastly, I added a simple interaction on the banner image where clicking it toggles a caption using classList.toggle. Overall, and deployed my website on render
