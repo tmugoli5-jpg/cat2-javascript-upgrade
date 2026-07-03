@@ -54,3 +54,28 @@ addNoteBtn.addEventListener("click", () => {
         noteInput.value = "";
     }
 });
+const supportForm = document.getElementById("supportForm");
+const supportName = document.getElementById("supportName");
+const supportEmail = document.getElementById("supportEmail");
+const supportReason = document.getElementById("supportReason");
+const formMessage = document.getElementById("formMessage");
+
+supportForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = supportName.value.trim();
+    const email = supportEmail.value.trim();
+    const reason = supportReason.value.trim();
+
+    if (name === "" || email === "" || reason === "") {
+        formMessage.textContent = "Please fill in all the fields.";
+        formMessage.classList.remove("success-message");
+        formMessage.classList.add("error-message");
+    } else {
+        formMessage.textContent = "Your support request has been received.";
+        formMessage.classList.remove("error-message");
+        formMessage.classList.add("success-message");
+
+        supportForm.reset();
+    }
+});

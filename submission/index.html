@@ -121,7 +121,48 @@
       </div>
     </section>
 
-    <section id="impact" class="section section-alt">
+    
+
+    <section id="support" class="section section-alt">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-kicker">Support</p>
+      <h2>Request Support</h2>
+    </div>
+
+    <div class="card">
+      <form id="supportForm" class="support-form">
+
+        <input
+          type="text"
+          id="supportName"
+          placeholder="Your Name"
+        >
+
+        <input
+          type="email"
+          id="supportEmail"
+          placeholder="Your Email"
+        >
+
+        <textarea
+          id="supportReason"
+          placeholder="Reason for requesting support"
+          rows="5"
+        ></textarea>
+
+        <button type="submit" class="btn">
+          Submit Request
+        </button>
+
+        <p id="formMessage"></p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+   
       <div class="container">
         <div class="section-heading">
           <p class="section-kicker">Impact</p>
@@ -159,23 +200,24 @@
           Follow Emmanuella Zandi and her work through the official social channels below.
         </p>
 
-       <div class="card visitor-notes"></div>
-    <h3>Visitor Notes</h3>
+       <div class="card visitor-notes">
+        <div class="card visitor-notes">
+  <h3>Visitor Notes</h3>
 
-    <input
-        type="text"
-        id="noteInput"
-        placeholder="Write a note..."
-    >
+  <input
+    type="text"
+    id="noteInput"
+    placeholder="Write a note..."
+  >
 
-    <button id="addNoteBtn" class="btn">
-        Add Note
-    </button>
+  <button id="addNoteBtn" class="btn">
+    Add Note
+  </button>
 
-    <div id="notesList"></div>
+  <div id="notesList"></div>
 </div>
-
-        <div class="contact-grid">
+    
+    <div class="contact-grid">
           <div class="contact-item">
             <span class="contact-label">Email</span>
             <a href="mailto:emmanuellazandi@gmail.com">emmanuellazandi@gmail.com</a>

@@ -431,3 +431,12 @@ a {
 .remove-btn:hover {
   opacity: 0.9;
 }
+#formMessage.success-message {
+  color: green !important;
+  font-weight: 700;
+}
+
+#formMessage.error-message {
+  color: red !important;
+  font-weight: 700;
+}
